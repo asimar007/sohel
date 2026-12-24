@@ -1,20 +1,21 @@
 import { Mail, Phone, Video } from "lucide-react";
+import { CONTACT } from "../../config/contact";
 
 const contactMethods = [
   {
     icon: <Mail className="w-6 h-6" />,
     title: "Email",
-    primary: "greatsohel00@gmail.com",
+    primary: CONTACT.email,
     secondary: "Response within 24 hours",
-    action: "mailto:greatsohel00@gmail.com",
+    action: CONTACT.emailHref,
     actionText: "Send Email",
   },
   {
     icon: <Phone className="w-6 h-6" />,
     title: "Phone",
-    primary: "+91 8240155560",
-    secondary: "Available 24/7 hours",
-    action: "tel:+91 8240155560",
+    primary: CONTACT.phoneDisplay,
+    secondary: "See business hours above",
+    action: CONTACT.phoneHref,
     actionText: "Call Now",
   },
   {

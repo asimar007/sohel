@@ -3,14 +3,14 @@ import { MapPin, Clock, Calendar } from "lucide-react";
 const locations = [
   {
     type: "Main Location",
-    address: "Dhitora, Muararai, Birbhum, West Bengal, 731219",
+    address: "Dhitora, Murarai, Birbhum, West Bengal, 731219",
     hours: "Mon-Fri: 7:00 AM - 9:00 AM",
     features: ["In-person tutoring", "Group sessions"],
   },
   {
     type: "Tuition Location",
     address: "Natun Bazar (নতুন বাজার) Murarai, West Bengal 731219",
-    hours: "2 hours",
+    hours: "Contact for batch timings",
     features: ["Group classes"],
   },
 ];

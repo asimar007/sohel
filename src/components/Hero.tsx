@@ -6,7 +6,7 @@ import {
   Star,
   Phone,
 } from "lucide-react";
-import Badge from "./ui/Badge";
+import { CONTACT } from "../config/contact";
 
 export default function Hero() {
   return (
@@ -15,9 +15,11 @@ export default function Hero() {
       <div className="relative max-w-6xl mx-auto px-4 py-16 md:py-24">
         <div className="flex flex-col md:flex-row items-center gap-12 md:gap-16">
           <div className="flex-1 space-y-8 animate-fade-in">
-            <div className="flex items-center gap-2">
-              <Badge>Aliah University M.Sc. in Mathematics</Badge>
-              <span className="flex items-center text-yellow-500">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-block rounded-full bg-indigo-100 px-3 py-1 text-sm font-medium text-indigo-700">
+                Aliah University M.Sc. in Mathematics
+              </span>
+              <span className="flex items-center text-yellow-500" aria-label="5 out of 5 stars">
                 <Star className="w-4 h-4 fill-current" />
                 <Star className="w-4 h-4 fill-current" />
                 <Star className="w-4 h-4 fill-current" />
@@ -39,17 +41,20 @@ export default function Hero() {
               guidance.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <button
-                onClick={() => (window.location.href = "tel:9734540802")}
-                className="group bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white px-8 py-4 rounded-xl hover:opacity-90 transition-all duration-300 flex items-center gap-2 shadow-lg hover:shadow-xl"
+              <a
+                href={CONTACT.phoneHref}
+                className="group bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white px-8 py-4 rounded-xl hover:opacity-90 transition-all duration-300 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl"
               >
                 <Phone className="w-4 h-4" />
                 Book a Free Session
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </button>
-              <button className="px-8 py-4 rounded-xl border-2 border-indigo-600 text-indigo-600 hover:bg-indigo-50 transition-all duration-300 shadow-lg hover:shadow-xl">
+              </a>
+              <a
+                href="#services"
+                className="px-8 py-4 rounded-xl border-2 border-indigo-600 text-indigo-600 hover:bg-indigo-50 transition-all duration-300 shadow-lg hover:shadow-xl text-center"
+              >
                 View Course Plans
-              </button>
+              </a>
             </div>
           </div>
           <div className="flex-1 animate-float">
@@ -58,8 +63,10 @@ export default function Hero() {
               <img
                 src="https://images.unsplash.com/photo-1596496050827-8299e0220de1?auto=format&fit=crop&q=80&w=600&h=600"
                 alt="Math Tutor"
-                className="relative rounded-[2rem] shadow-2xl hover:scale-105 transition-transform duration-300"
-                loading="lazy"
+                width={600}
+                height={600}
+                fetchPriority="high"
+                className="relative w-full h-auto rounded-[2rem] shadow-2xl hover:scale-105 transition-transform duration-300"
               />
             </div>
           </div>

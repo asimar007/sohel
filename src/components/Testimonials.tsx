@@ -7,7 +7,7 @@ export default function Testimonials() {
       name: "Bristi",
       grade: "12th Grade",
       content:
-        "Thanks to Sohel's help, I went from struggling with calculus to acing my 12th exam. Hir patient approach and clear explanations made all the difference.",
+        "Thanks to Sohel's help, I went from struggling with calculus to acing my 12th exam. His patient approach and clear explanations made all the difference.",
       rating: 5,
     },
     {
@@ -19,7 +19,7 @@ export default function Testimonials() {
     },
     {
       name: "Ujjal",
-      grade: "11th Grade",
+      grade: "12th Grade",
       content:
         "Sohel's 12th math prep was invaluable. His strategies and practice materials helped me achieve a score I never thought possible.",
       rating: 5,

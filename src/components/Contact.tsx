@@ -2,6 +2,7 @@ import ContactMethods from "./contact/ContactMethods";
 import LocationInfo from "./contact/LocationInfo";
 import SocialLinks from "./contact/SocialLinks";
 import SectionTitle from "./ui/SectionTitle";
+import { CONTACT } from "../config/contact";
 
 export default function Contact() {
   return (
@@ -22,7 +23,7 @@ export default function Contact() {
 
         <div className="mt-16 text-center">
           <a
-            href="tel:+919734540802"
+            href={CONTACT.phoneHref}
             className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-8 py-4 rounded-xl hover:opacity-90 transition inline-flex items-center gap-2"
           >
             Schedule Your Free Consultation

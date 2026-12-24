@@ -14,10 +14,8 @@ RUN bun run build
 # Stage 2: Production
 FROM nginx:alpine
 
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder /app/dist /usr/share/nginx/html
-
-# Optional: Add custom Nginx config if needed
-# COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 EXPOSE 80
 
