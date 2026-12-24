@@ -4,7 +4,7 @@ const locations = [
   {
     type: "Main Location",
     address: "Dhitora, Murarai, Birbhum, West Bengal, 731219",
-    hours: "Mon-Fri: 7:00 AM - 9:00 AM",
+    hours: "Morning batch: Mon-Fri, 7:00 AM - 9:00 AM",
     features: ["In-person tutoring", "Group sessions"],
   },
   {

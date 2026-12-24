@@ -7,6 +7,7 @@ import {
   Phone,
 } from "lucide-react";
 import { CONTACT } from "../config/contact";
+import heroTutor from "../assets/hero-tutor.jpg";
 
 export default function Hero() {
   return (
@@ -61,7 +62,7 @@ export default function Hero() {
             <div className="relative">
               <div className="absolute inset-0 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-[2rem] rotate-6 opacity-90"></div>
               <img
-                src="https://images.unsplash.com/photo-1596496050827-8299e0220de1?auto=format&fit=crop&q=80&w=600&h=600"
+                src={heroTutor}
                 alt="Math Tutor"
                 width={600}
                 height={600}

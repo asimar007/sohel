@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import CalculatorButton from "./CalculatorButton";
-import CalculatorDisplay from "./CalculatorDisplay";
 import { calculateTrig, evaluateExpression, formatResult } from "./evaluate";
 
 interface ScientificCalculatorProps {
@@ -9,7 +8,9 @@ interface ScientificCalculatorProps {
   onClose: () => void;
 }
 
+const NUMERIC_BUTTONS = new Set(["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "."]);
 const BINARY_OPS = new Set(["+", "-", "×", "÷", "^"]);
+const OPERATOR_BUTTONS = new Set(["+", "-", "×", "÷", "=", "xʸ"]);
 
 const BUTTON_LABELS: Record<string, string> = {
   "xʸ": "Power",
@@ -50,6 +51,12 @@ export default function ScientificCalculator({
     ["0", ".", "=", "C"],
   ];
 
+  const getVariant = (button: string) => {
+    if (NUMERIC_BUTTONS.has(button)) return "number";
+    if (OPERATOR_BUTTONS.has(button)) return "operator";
+    return "action";
+  };
+
   const handleNumber = (num: string) => {
     if (isNewCalculation || display === "Error") {
       setDisplay(num === "." ? "0." : num);
@@ -87,11 +94,7 @@ export default function ScientificCalculator({
         setDisplay(display + symbol);
       } else {
         const trimmed = display.replace(/[+\-×÷^]+$/, "");
-        if (!trimmed) {
-          setDisplay(symbol === "-" ? "-" : "0" + symbol);
-        } else {
-          setDisplay(trimmed + symbol);
-        }
+        setDisplay(trimmed ? trimmed + symbol : symbol === "-" ? "-" : "0" + symbol);
       }
       setIsNewCalculation(false);
       return;
@@ -171,12 +174,19 @@ export default function ScientificCalculator({
         </div>
 
         <div className="p-4">
-          <CalculatorDisplay value={display} />
+          <output
+            className="block bg-gray-100 p-4 rounded-lg"
+            aria-live="polite"
+            aria-label="Calculator display"
+          >
+            <div className="text-right text-2xl font-mono truncate">{display}</div>
+          </output>
           <div className="grid grid-cols-4 gap-2 mt-4">
             {buttons.flat().map((button) => (
               <CalculatorButton
                 key={button}
                 value={button}
+                variant={getVariant(button)}
                 label={
                   button === "DEG" || button === "RAD"
                     ? `Angle mode: ${button}. Click to switch to ${
@@ -186,7 +196,7 @@ export default function ScientificCalculator({
                 }
                 active={button === "DEG" || button === "RAD"}
                 onClick={() => {
-                  if ("0123456789.".includes(button)) {
+                  if (NUMERIC_BUTTONS.has(button)) {
                     handleNumber(button);
                   } else {
                     handleOperator(button);

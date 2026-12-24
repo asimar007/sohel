@@ -1,5 +1,5 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Inter', 'Inter var', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, sans-serif;
 }

@@ -2,8 +2,7 @@ const ZERO_EPSILON = 1e-12;
 
 export function formatResult(value: number): string {
   if (!Number.isFinite(value)) return "Error";
-  const cleaned = Math.abs(value) < ZERO_EPSILON ? 0 : value;
-  return String(Number(cleaned.toPrecision(12)));
+  return String(Number(value.toPrecision(12)));
 }
 
 export function calculateTrig(
@@ -24,16 +23,17 @@ export function calculateTrig(
     if (Math.abs(Math.cos(radians)) < ZERO_EPSILON) return "Error";
   }
 
-  return formatResult(Math[op](radians));
+  const result = Math[op](radians);
+  return formatResult(Math.abs(result) < ZERO_EPSILON ? 0 : result);
 }
 
 /**
  * Recursive-descent arithmetic expression evaluator (no eval / Function).
  * Supports: numbers (decimals & scientific notation), +, -, *, /, ×, ÷, ^,
- * unary +/-, and parentheses.
+ * and unary -.
  */
 export function evaluateExpression(raw: string): string {
-  const input = raw.replace(/×/g, "*").replace(/÷/g, "/").replace(/\s+/g, "");
+  const input = raw.replace(/×/g, "*").replace(/÷/g, "/");
   if (!input) return "Error";
 
   let pos = 0;
@@ -67,10 +67,6 @@ export function evaluateExpression(raw: string): string {
   }
 
   function parseUnary(): number {
-    if (peek() === "+") {
-      consume();
-      return parseUnary();
-    }
     if (peek() === "-") {
       consume();
       return -parseUnary();
@@ -90,13 +86,6 @@ export function evaluateExpression(raw: string): string {
   }
 
   function parsePrimary(): number {
-    if (peek() === "(") {
-      consume();
-      const value = parseExpression();
-      if (consume() !== ")") return NaN;
-      return value;
-    }
-
     const start = pos;
     let hasDigits = false;
     let hasDot = false;
