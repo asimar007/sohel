@@ -1,15 +1,15 @@
-import { Instagram, Facebook, Mail, MessageCircle } from "lucide-react";
+import { Camera, Users, Mail, MessageCircle } from "lucide-react";
 
 const socialLinks = [
   {
     name: "Instagram",
-    icon: <Instagram className="w-5 h-5" />,
+    icon: <Camera className="w-5 h-5" />,
     url: "#",
     color: "hover:bg-pink-500",
   },
   {
     name: "Facebook",
-    icon: <Facebook className="w-5 h-5" />,
+    icon: <Users className="w-5 h-5" />,
     url: "#",
     color: "hover:bg-blue-600",
   },

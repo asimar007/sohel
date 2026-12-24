@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Calculator, Menu, X } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, type Variants } from "framer-motion";
 import ScientificCalculator from "./calculator/ScientificCalculator";
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isCalculatorOpen, setIsCalculatorOpen] = useState(false);
 
-  const navVariants = {
+  const navVariants: Variants = {
     hidden: { opacity: 0, y: -20 },
     visible: {
       opacity: 1,
@@ -18,7 +18,7 @@ export default function Navigation() {
       },
     },
   };
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { opacity: 0, y: -20 },
     visible: {
       opacity: 1,
@@ -31,7 +31,7 @@ export default function Navigation() {
     },
   };
 
-  const logoVariants = {
+  const logoVariants: Variants = {
     hover: {
       scale: 1.02,
       rotate: [0, -5, 5, -5, 0],
